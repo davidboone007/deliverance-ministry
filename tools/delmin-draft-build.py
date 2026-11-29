@@ -432,11 +432,29 @@ GIVE = f'''
 <h1>Give</h1>
 <p>“Freely you received, so freely give.” <span class="ref">Matthew 10:8</span> No one is ever charged for ministry. Your gifts keep it that way.</p>
 </div></section>
+<section id="supported"><div class="wrap narrow">
+<h2>How this ministry is supported</h2>
+<p>Jesus sent His disciples out with these words: “Heal the sick, cleanse the lepers, and cast out demons. Freely you received, so freely give.” <span class="ref">Matthew 10:8</span> That is why no one is ever charged for ministry here.</p>
+<p>Our ministers are volunteers. They give their time, often late into a Monday night, and many of them give from their own pockets as well. They have seen what Jesus does when people are set free, and they believe in this ministry enough to support it themselves.</p>
+<p>Everything else comes from people like you, many of whom first came here for their own freedom. Every gift goes to the work of the ministry, and we are careful that not one penny is wasted.</p>
+<h3 class="gohead">Where your gift goes</h3>
+<div class="gogrid">
+<div class="go1"><span class="gi">&#128196;</span><b>Printed handouts</b><span>Prayers, problem lists and guides for every session</span></div>
+<div class="go1"><span class="gi">&#11015;</span><b>Free downloads</b><span>PDFs, recordings and testimonies anyone can use</span></div>
+<div class="go1"><span class="gi">&#128187;</span><b>Website and online sessions</b><span>So people anywhere can reach a minister</span></div>
+<div class="go1"><span class="gi">&#127891;</span><b>Training</b><span>Equipping new ministers for the work</span></div>
+<div class="go1"><span class="gi">&#9962;</span><b>Churches and groups</b><span>Teams that visit to serve and equip</span></div>
+</div>
+<div class="askbox">
+<h3>Ask the Lord first</h3>
+<p>Before you give, pray about it. Ask Him whether He wants you to be part of this ministry, and how. There is no pressure here, and ministry stays free whatever you decide.</p>
+<div class="psg"><div><b>Pray</b><span>For the ministers and for the people coming to be set free.</span></div><div><b>Serve</b><span><a href="learn.html">Learn to minister</a> and join the work.</span></div><div><b>Give</b><span>Online or by check, below.</span></div></div>
+</div>
+</div></section>
 <section><div class="wrap">
-<div class="givegrid">
+<div class="givegrid two-up">
 <div class="card"><h3>Give online</h3><p>One-time or monthly, by card or PayPal.</p><form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank"><input type="hidden" name="cmd" value="_s-xclick"><input type="hidden" name="hosted_button_id" value="Z3A55CQMYUGSG"><button class="btn" type="submit">Give online</button></form><p class="small muted">Opens PayPal in a new tab.</p></div>
 <div class="card"><h3>Give by check</h3><p>Payable to Deliverance Ministries Inc<br>2828 NW 57th, Ste. 305<br>Oklahoma City, OK 73112</p></div>
-<div class="card"><h3>Where it goes</h3><ul class="check"><li>Free Monday night ministry</li><li>Free phone, Zoom and FaceTime sessions</li><li>Free training and downloads</li><li>Visits to churches and groups</li></ul></div>
 </div>
 <p class="center muted">“Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver.” <span class="ref">2 Corinthians 9:7</span></p>
 <p class="center small muted">Deliverance Ministries Inc is a 501(c)(3) nonprofit organization. Gifts are tax-deductible as allowed by law.</p>
@@ -634,7 +652,7 @@ HOME2 = f'''
 <blockquote class="v">“The Spirit of the Lord is on me, because he has anointed me to preach good news to the poor. He has sent me to heal the broken hearted, to proclaim release to the captives, recovering of sight to the blind, to deliver those who are crushed.” <span class="ref">Luke 4:18</span></blockquote>
 <div class="grid2">
 <div class="box won"><span class="lbl">Hear what God has done</span><p>Nearly thirty people share, in their own voices, what Jesus has done.</p><a href="testimonies.html">Listen to testimonies →</a></div>
-<div class="box navy"><span class="lbl">Always free</span><p>Trained volunteer ministers, carried by the gifts of people set free.</p><a href="give.html">Support the ministry →</a></div>
+<div class="box navy"><span class="lbl">Always free</span><p>Our ministers volunteer their time and give from their own pockets. Gifts from people set free carry the rest.</p><a href="give.html#supported">How this ministry is supported →</a></div>
 </div>
 </div>
 </div></section>
@@ -796,6 +814,23 @@ footer .ref{color:#e9dcc6}
 .form .plist label.ot{font-size:.85rem;margin-top:8px}
 .form .plist .pi input.pt{margin-bottom:6px}
 .stepcard.next .n{background:var(--gold);color:var(--navy)}
+.narrow{max-width:760px}
+.gohead{margin-top:22px}
+.gogrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 22px}
+.go1{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px;text-align:center;font-family:var(--sans)}
+.go1 .gi{display:block;font-size:1.6rem;line-height:1;margin-bottom:6px}
+.go1 b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:4px}
+.go1 span:last-child{font-size:.82rem;color:#6b6157;line-height:1.35;display:block}
+.askbox{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px}
+.askbox h3{color:#fff;margin-top:0}
+.askbox a{color:var(--gold)}
+.psg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.psg div{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px;font-family:var(--sans)}
+.psg b{display:block;color:var(--gold);margin-bottom:2px}
+.psg span{font-size:.9rem}
+.givegrid.two-up{grid-template-columns:1fr 1fr}
+@media (max-width:820px){.gogrid{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:560px){.gogrid{grid-template-columns:1fr 1fr}.psg,.givegrid.two-up{grid-template-columns:1fr}}
 '''
 
 if COMBINED:
