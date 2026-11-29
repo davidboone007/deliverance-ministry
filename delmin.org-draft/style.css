@@ -148,3 +148,20 @@ footer .ref{color:#e9dcc6}
 .form .plist label.ot{font-size:.85rem;margin-top:8px}
 .form .plist .pi input.pt{margin-bottom:6px}
 .stepcard.next .n{background:var(--gold);color:var(--navy)}
+.narrow{max-width:760px}
+.gohead{margin-top:22px}
+.gogrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 22px}
+.go1{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px;text-align:center;font-family:var(--sans)}
+.go1 .gi{display:block;font-size:1.6rem;line-height:1;margin-bottom:6px}
+.go1 b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:4px}
+.go1 span:last-child{font-size:.82rem;color:#6b6157;line-height:1.35;display:block}
+.askbox{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px}
+.askbox h3{color:#fff;margin-top:0}
+.askbox a{color:var(--gold)}
+.psg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.psg div{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px;font-family:var(--sans)}
+.psg b{display:block;color:var(--gold);margin-bottom:2px}
+.psg span{font-size:.9rem}
+.givegrid.two-up{grid-template-columns:1fr 1fr}
+@media (max-width:820px){.gogrid{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:560px){.gogrid{grid-template-columns:1fr 1fr}.psg,.givegrid.two-up{grid-template-columns:1fr}}
