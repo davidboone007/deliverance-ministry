@@ -24,6 +24,7 @@ ORG_LD = """<script type="application/ld+json">
 def tbc(t="to confirm"):
     return f'<span class="tbc" title="Draft: fact still to confirm">{t}</span>'
 
+# Search engines may index the draft (David, 2026-12-17) so people searching for Everett Cox find it; only the thank-you page stays out.
 def page(fname, title, desc, body, current):
     links = [("get-help.html","Get help"),("resources.html","Resources"),("learn.html","Training"),("churches.html","For churches"),("testimonies.html","Testimonies"),("give.html","Give")]
     def a(h,t):
@@ -36,7 +37,7 @@ def page(fname, title, desc, body, current):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="{'noindex' if fname=='thanks.html' else 'index, follow'}">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="author" content="Deliverance Ministries Inc, founded by Everett Cox">
