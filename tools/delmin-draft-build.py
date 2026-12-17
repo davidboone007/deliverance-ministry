@@ -344,7 +344,8 @@ LEARN = f'''
 <li><a href="{IMG}downloads/the-importance-of-forgiveness.pdf">The Importance of Forgiveness</a> <a class="es" lang="es" href="{IMG}downloads/es/la-importancia-del-perdon.pdf">En español</a> <span class="muted">19 pages · Scripture study for ministers and recipients</span></li>
 </ul>
 <p class="muted">Handouts to give the people you minister to are on the <a href="resources.html">Resources</a> page.</p>
-<p class="muted">More prayers, renunciations, and the CD and DVD training sets are being converted. {tbc("coming soon")}</p></div>
+<p class="muted">More prayers, renunciations, and the CD and DVD training sets are being converted. {tbc("coming soon")}</p>
+<p class="archive-link"><b>Archive of original documents:</b> the ministry&rsquo;s original handouts, prayers and teaching, as first written. <a href="archive.html"><b>Open the archive &rarr;</b></a></p></div>
 <div class="card soft book"><div><h3>Founder Everett Cox&rsquo;s book</h3>
 <p><i>Doing the Supernatural Works of Jesus</i>, the ministry's training manual.</p>
 <p><a class="btn ghost" href="https://a.co/d/03yBlejH" target="_blank" rel="noopener">Get the book on Amazon</a></p></div>
@@ -371,7 +372,6 @@ LEARN = f'''
 <h2>Join the Monday team</h2>
 <p>New team members receive ministry, complete the basic course, then observe and serve alongside experienced ministers.</p>
 {form("I'm interested in training", NAME_EMAIL + '<div><label>Have you received ministry here?</label><select><option>Yes</option><option>Not yet</option></select></div>', "Send")}
-<div class="card soft archive-link"><h3>Archive of original documents</h3><p style="margin:0">The ministry&rsquo;s original handouts, prayers and teaching, as first written. <a href="archive.html"><b>Open the archive &rarr;</b></a></p></div>
 </div></section>
 '''
 
@@ -848,7 +848,7 @@ ol.strip li b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:2px
 figcaption{font-size:.9rem;font-weight:600;color:var(--navy);margin-top:6px}
 .len{color:var(--muted);font-weight:400;margin-left:6px}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:1rem}
-.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}.path.three{grid-template-columns:repeat(3,1fr)}.archive{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.archive-link{margin-top:28px}@media (max-width:820px){.archive{grid-template-columns:1fr}}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}.path.three{grid-template-columns:repeat(3,1fr)}.archive{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.archive-link{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(0,0,0,.08)}@media (max-width:820px){.archive{grid-template-columns:1fr}}
 .path div{background:var(--navy);color:#fff;border-radius:10px;padding:12px;font-family:var(--sans);font-weight:600;font-size:.92rem}
 .path b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);align-items:center;justify-content:center;margin-right:6px}
 .offer{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:14px}
