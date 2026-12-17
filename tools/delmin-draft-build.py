@@ -371,9 +371,68 @@ LEARN = f'''
 <h2>Join the Monday team</h2>
 <p>New team members receive ministry, complete the basic course, then observe and serve alongside experienced ministers.</p>
 {form("I'm interested in training", NAME_EMAIL + '<div><label>Have you received ministry here?</label><select><option>Yes</option><option>Not yet</option></select></div>', "Send")}
+<div class="card soft archive-link"><h3>Archive of original documents</h3><p style="margin:0">The ministry&rsquo;s original handouts, prayers and teaching, as first written. <a href="archive.html"><b>Open the archive &rarr;</b></a></p></div>
 </div></section>
 '''
 
+
+
+# ---------------- ARCHIVE (original ministry docs, David 2026-12-17) ----------------
+# PDFs in delmin.org-draft/archive/, copied unchanged from "Deliverance Ministry Forms" on HoneyBadger.
+# Only the ministry's own docs (Everett Cox / Deliverance Ministries Inc); third-party, internal and duplicate files are left out.
+ARCHIVE_DOCS = [
+  ('green-handout', 'Green Handout: authority, door openers, soul ties, staying free (Sep 2024)', 'Session handouts', 2),
+  ('problem-list', 'Problem List (Jun 2024)', 'Session handouts', 2),
+  ('i-am', 'I AM: identity confessions', 'Session handouts', 1),
+  ('keys-for-staying-free', 'Keys for Staying Free (tri-fold)', 'Session handouts', 2),
+  ('9-rs-to-freedom', 'The 9 R’s to Freedom', 'Session handouts', 1),
+  ('staying-free', 'Staying Free', 'Session handouts', 1),
+  ('possible-roots-questions', 'Possible Roots Questions (Jul 2024)', 'Session handouts', 1),
+  ('our-basic-steps', 'Our Basic Steps (Everett Cox)', 'Ministry methods', 1),
+  ('group-deliverance', 'Group Deliverance (Mary Jo Peterson)', 'Ministry methods', 2),
+  ('head-demon-technique', 'Head Demon Technique (May 2013)', 'Ministry methods', 1),
+  ('testing-the-spirits', 'Testing the Spirits (Nov 2011)', 'Ministry methods', 2),
+  ('ministry-to-children', 'Ministry to Children', 'Ministry methods', 2),
+  ('exorcising-homes-or-buildings', 'Exorcising Homes or Buildings (Aug 2022)', 'Ministry methods', 2),
+  ('distance-prayer', 'Distance Prayer', 'Ministry methods', 1),
+  ('door-closing-prayer', 'Door-Closing Prayer', 'Prayers and declarations', 2),
+  ('deliverance-prayer', 'Deliverance Prayer', 'Prayers and declarations', 4),
+  ('breaking-ungodly-soul-ties', 'Breaking Ungodly Soul Ties', 'Prayers and declarations', 2),
+  ('prayer-to-break-poverty-curse', 'Prayer to Break the Poverty Curse', 'Prayers and declarations', 4),
+  ('morning-prayer', 'Morning Prayer', 'Prayers and declarations', 1),
+  ('parking-lot-warfare', 'Parking Lot Warfare', 'Prayers and declarations', 1),
+  ('our-dna-confessions', 'Our DNA Confessions', 'Prayers and declarations', 3),
+  ('cancer', 'Cancer', 'Prayers and declarations', 1),
+  ('teaching-on-blessing', 'Teaching on Blessing', 'Teaching', 5),
+  ('communion', 'Communion', 'Teaching', 2),
+  ('infirmity', 'Infirmity (letter from Everett Cox)', 'Teaching', 2),
+  ('tattoos', 'Tattoos', 'Teaching', 1),
+  ('baptism-of-the-holy-spirit', 'The Baptism of the Holy Spirit (Jun 2024)', 'Teaching', 2),
+  ('administering-the-baptism-of-the-holy-spirit', 'Administering the Baptism of the Holy Spirit', 'Teaching', 2),
+  ('body-soul-spirit-diagram', 'Body, Soul and Spirit (diagram)', 'Diagrams and history', 1),
+  ('spine-diagram', 'Spine Diagram', 'Diagrams and history', 1),
+  ('everett-cox-testimony', 'Everett E. Cox: Life Blessings (testimony, 2013)', 'Diagrams and history', 3),
+]
+def archive_sections():
+    out = []
+    for sec in dict.fromkeys(x[2] for x in ARCHIVE_DOCS):
+        items = "".join(f'<li><a href="{IMG}archive/{slug}.pdf">{H.escape(t)}</a> <span class="muted">{n} page{"s" if n > 1 else ""}</span></li>' for slug, t, s2, n in ARCHIVE_DOCS if s2 == sec)
+        out.append(f'<div class="card soft"><h3>{sec}</h3><ul class="dl">{items}</ul></div>')
+    return "\n".join(out)
+
+ARCHIVE = f'''
+<section class="page-hero"><div class="wrap">
+<h1>Archive of original ministry documents</h1>
+<p>The ministry’s original handouts, prayers and teaching, kept as they were written.</p>
+</div></section>
+<section><div class="wrap">
+<div class="card" style="margin-bottom:22px"><p style="margin:0">These documents are kept for reference and history. Many have since been revised, and the current guides are on <a href="learn.html">Training resources for ministers</a> and <a href="resources.html">Resources for receiving deliverance</a>. When God heals, let a doctor confirm it before you stop or change any medicine, treatment or medical advice <span class="ref">(Luke 17:14)</span>.</p></div>
+<div class="archive">
+{archive_sections()}
+</div>
+<p style="margin-top:20px"><a href="learn.html">&larr; Back to Training resources for ministers</a></p>
+</div></section>
+'''
 
 # ---------------- RESOURCES (for people receiving deliverance, David 2026-12-17) ----------------
 RESOURCES = f'''
@@ -789,7 +848,7 @@ ol.strip li b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:2px
 figcaption{font-size:.9rem;font-weight:600;color:var(--navy);margin-top:6px}
 .len{color:var(--muted);font-weight:400;margin-left:6px}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:1rem}
-.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}.path.three{grid-template-columns:repeat(3,1fr)}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}.path.three{grid-template-columns:repeat(3,1fr)}.archive{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.archive-link{margin-top:28px}@media (max-width:820px){.archive{grid-template-columns:1fr}}
 .path div{background:var(--navy);color:#fff;border-radius:10px;padding:12px;font-family:var(--sans);font-weight:600;font-size:.92rem}
 .path b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);align-items:center;justify-content:center;margin-right:6px}
 .offer{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:14px}
@@ -873,6 +932,7 @@ page("help-nearby.html", "Monday nights · Deliverance Ministries", "Free one-on
 page("help-anywhere.html", "Help from anywhere · Deliverance Ministries", "A free step-by-step guide at home, then ministry by phone, Zoom or FaceTime.", ANYWHERE, "get-help.html")
 page("children.html", "Help for children · Deliverance Ministries", "How ministry for children works and how to request an appointment.", CHILDREN, "get-help.html")
 page("learn.html", "Training resources for ministers · Deliverance Ministries", "Free guides, training videos and the training manual for believers who want to minister.", LEARN, "learn.html")
+page("archive.html", "Archive of original documents · Deliverance Ministries", "The ministry’s original handouts, prayers and teaching, kept for reference.", ARCHIVE, "learn.html")
 page("resources.html", "Resources for receiving deliverance · Deliverance Ministries", "Free handouts to prepare for deliverance ministry and walk in freedom afterward.", RESOURCES, "resources.html")
 page("churches.html", "For churches · Deliverance Ministries", "Invite a ministry team to teach, minister and train.", CHURCHES, "churches.html")
 page("testimonies.html", "Testimonies · Deliverance Ministries", "People share what Jesus has done.", TESTIMONIES, "testimonies.html")
