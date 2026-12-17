@@ -15,6 +15,12 @@ UP = IMG + "media/"                # testimony MP3s and handout PDFs, recovered 
 
 LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c08a2b"/><path d="M20 7v26M12 15h16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M8.5 28.5c3-2.2 5.2-2.2 7 0M24.5 28.5c1.8-2.2 4-2.2 7 0" stroke="#17394a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'''
 
+# Search engines read this on every page (Everett asked, 2026-12-17, that people searching his name find the ministry).
+FOUNDER_LINE = "Deliverance Ministries Inc was founded in Oklahoma City in 1984 by Everett Cox, who still leads it today as Minister Emeritus."
+ORG_LD = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NGO","name":"Deliverance Ministries Inc","alternateName":["Deliverance Ministries","delmin.org"],"url":"https://delmin.org/","logo":"https://lambs2lions.org/delmin.org-draft/brand/dove-badge-96.png","description":"Free deliverance and healing ministry in Jesus Christ, founded in Oklahoma City in 1984 by Everett Cox, who still leads it today as Minister Emeritus.","foundingDate":"1984","foundingLocation":{"@type":"Place","name":"Oklahoma City, Oklahoma"},"founder":{"@type":"Person","name":"Everett Cox","alternateName":"Everett E. Cox","jobTitle":"Minister Emeritus","description":"Founder of Deliverance Ministries Inc (1984) and author of Doing the Supernatural Works of Jesus."},"telephone":"+1-405-842-5509","email":"delmin.org@gmail.com","address":{"@type":"PostalAddress","streetAddress":"2828 NW 57th, Ste. 305","addressLocality":"Oklahoma City","addressRegion":"OK","postalCode":"73112","addressCountry":"US"}}
+</script>"""
+
 def tbc(t="to confirm"):
     return f'<span class="tbc" title="Draft: fact still to confirm">{t}</span>'
 
@@ -33,6 +39,12 @@ def page(fname, title, desc, body, current):
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="author" content="Deliverance Ministries Inc, founded by Everett Cox">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deliverance Ministries Inc (founded by Everett Cox)">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+{ORG_LD}
 <link rel="icon" href="brand/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v={hashlib.sha1(CSS.encode()).hexdigest()[:8]}">
@@ -48,7 +60,7 @@ def page(fname, title, desc, body, current):
 </main>
 <footer><div class="wrap">
 <div class="fgrid">
-<div><p><b>{SITE} Inc</b><br>Oklahoma City, Oklahoma<br>Serving since 1984</p>
+<div><p><b>{SITE} Inc</b><br>Oklahoma City, Oklahoma<br>Founded by Everett Cox in 1984</p>
 <p>All ministry is free of charge. “Freely you received, so freely give.” <span class="ref">Matthew 10:8</span></p></div>
 <div><p><a href="about.html">About the ministry</a><br><a href="contact.html">Contact us</a><br><a href="get-help.html">Get help</a><br><a href="give.html">Give</a></p></div>
 <div><p>Phone (405) 842-5509<br><a href="mailto:delmin.org@gmail.com">delmin.org@gmail.com</a><br>Mail: 2828 NW 57th, Ste. 305<br>Oklahoma City, OK 73112</p></div>
@@ -136,6 +148,7 @@ HOME = f'''
 <h1>Freedom and healing in Jesus Christ</h1>
 <p class="lead">Depression, fear, addiction, illness, guilt, heartache or trauma don't have to have the last word. Jesus still sets people free today, and every ministry session here is free of charge.</p>
 <blockquote>“If therefore the Son makes you free, you will be free indeed.” <span class="ref">John 8:36</span></blockquote>
+<p class="founder">{FOUNDER_LINE}</p>
 <a class="btn" href="#help">Find the help that fits you</a>
 </div></section>
 
@@ -556,6 +569,7 @@ ABOUT = f'''
 </div></section>
 <section><div class="wrap narrow">
 <p>Jesus healed the sick and cast out demons, and He sent His followers to do the same: “Heal the sick, cleanse the lepers, and cast out demons. Freely you received, so freely give.” <span class="ref">Matthew 10:8</span> Deliverance Ministries exists to continue that work and to equip the body of Christ to carry it on.</p>
+<p>{FOUNDER_LINE}</p>
 <p>Since 1984, teams of trained volunteer ministers in Oklahoma City have prayed with tens of thousands of people {tbc("figure?")} for freedom, inner healing and physical healing. Ministry has always been free.</p>
 <h2>What we do</h2>
 <ul class="check">
@@ -703,6 +717,7 @@ HOME2 = f'''
 
 <section><div class="wrap narrow">
 <p class="lead">Depression, fear, addiction, illness, guilt, heartache or trauma don’t have to have the last word. <b>Jesus still sets people free today,</b> and every ministry session here is free of charge.</p>
+<p class="founder">{FOUNDER_LINE}</p>
 </div></section>
 
 <section id="help" class="alt"><div class="wrap">
@@ -916,6 +931,7 @@ footer .ref{color:#e9dcc6}
 .psg b{display:block;color:var(--gold);margin-bottom:2px}
 .psg span{font-size:.9rem}
 .givegrid.two-up{grid-template-columns:1fr 1fr}
+.founder{font-family:var(--sans);font-size:.98rem;color:#6b6157;border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:14px 0 0}
 @media (max-width:820px){.gogrid{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:560px){.gogrid{grid-template-columns:1fr 1fr}.psg,.givegrid.two-up{grid-template-columns:1fr}}
 '''
@@ -926,7 +942,7 @@ if COMBINED:
     LOGO = '<img src="brand/dove-badge-96.png" width="40" height="40" alt="">'
 
 
-page("index.html", "Deliverance Ministries · Freedom and healing in Jesus Christ", "Free deliverance and healing ministry in Oklahoma City and by phone, Zoom or FaceTime.", HOME, "index.html")
+page("index.html", "Deliverance Ministries Inc · Everett Cox · Freedom and healing in Jesus Christ", "Deliverance Ministries Inc, founded by Everett Cox in Oklahoma City in 1984: free deliverance and healing ministry in person and by phone, Zoom or FaceTime.", HOME, "index.html")
 page("get-help.html", "Get help · Deliverance Ministries", "Free, personal ministry in person in Oklahoma City or from anywhere.", GETHELP, "get-help.html")
 page("help-nearby.html", "Monday nights · Deliverance Ministries", "Free one-on-one ministry every Monday night in Oklahoma City.", NEARBY, "get-help.html")
 page("help-anywhere.html", "Help from anywhere · Deliverance Ministries", "A free step-by-step guide at home, then ministry by phone, Zoom or FaceTime.", ANYWHERE, "get-help.html")
@@ -937,7 +953,7 @@ page("resources.html", "Resources for receiving deliverance · Deliverance Minis
 page("churches.html", "For churches · Deliverance Ministries", "Invite a ministry team to teach, minister and train.", CHURCHES, "churches.html")
 page("testimonies.html", "Testimonies · Deliverance Ministries", "People share what Jesus has done.", TESTIMONIES, "testimonies.html")
 page("give.html", "Give · Deliverance Ministries", "Support free deliverance and healing ministry.", GIVE, "give.html")
-page("about.html", "About · Deliverance Ministries", "The enduring ministry of Jesus Christ.", ABOUT, "about.html")
+page("about.html", "About Deliverance Ministries Inc · Founded by Everett Cox in 1984", "The enduring ministry of Jesus Christ. Founded in Oklahoma City in 1984 by Everett Cox, who still leads it today as Minister Emeritus.", ABOUT, "about.html")
 page("thanks.html", "Thank you · Deliverance Ministries", "Your message was sent.", '''
 <section class="page-hero"><div class="wrap">
 <h1>Thank you</h1>
