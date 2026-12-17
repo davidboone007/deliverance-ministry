@@ -19,7 +19,7 @@ def tbc(t="to confirm"):
     return f'<span class="tbc" title="Draft: fact still to confirm">{t}</span>'
 
 def page(fname, title, desc, body, current):
-    links = [("get-help.html","Get help"),("learn.html","Learn to minister"),("churches.html","For churches"),("testimonies.html","Testimonies"),("give.html","Give")]
+    links = [("get-help.html","Get help"),("resources.html","Resources"),("learn.html","Training"),("churches.html","For churches"),("testimonies.html","Testimonies"),("give.html","Give")]
     def a(h,t):
         cur = ' aria-current="page"' if h==current else ''
         cls = ' class="cta"' if h=="give.html" else ''
@@ -188,6 +188,7 @@ GETHELP = f'''
 {persona("far","help-anywhere.html","From anywhere","A guide at home, then phone, Zoom or FaceTime.","Help from anywhere")}
 {persona("child","children.html","For your child","Parents first, then an appointment.","Help for children")}
 </div>
+<p class="center">Free handouts to prepare and to stay free afterward: <a href="resources.html"><b>Resources for receiving deliverance</b></a></p>
 <div class="card soft">
 <h3>What happens in ministry</h3>
 <ol class="steps">
@@ -325,14 +326,30 @@ CHILDREN = f'''
 </div></section>
 '''
 
-# ---------------- LEARN ----------------
+# ---------------- LEARN (Training resources for ministers; split from the recipients' page by David, 2026-12-17) ----------------
 LEARN = f'''
 <section class="page-hero"><div class="wrap">
-<h1>Learn to minister</h1>
+<h1>Training resources for ministers</h1>
 <p>“He called the twelve together, and gave them power and authority over all demons, and to cure diseases.” <span class="ref">Luke 9:1</span> Every believer can learn to minister healing and freedom. All training here is free.</p>
 </div></section>
 <section><div class="wrap">
 <div class="path"><div><b>1</b> Receive ministry yourself</div><div><b>2</b> Take the basic course</div><div><b>3</b> Observe on Monday nights</div><div><b>4</b> Minister with a team</div></div>
+
+<div class="two">
+<div class="card soft"><h3>Guides for ministers</h3>
+<p>Free to download, print and share.</p>
+<ul class="dl">
+<li><a href="{IMG}downloads/door-closing-prayer.pdf">Door-Closing Prayer (at a glance)</a> <a class="es" lang="es" href="{IMG}downloads/es/oracion-para-cerrar-puertas.pdf">En español</a> <span class="muted">2 pages · minister&rsquo;s guide to lead the prayer</span></li>
+<li><a href="{IMG}downloads/follow-up-for-ministers.pdf">Follow-Up for Ministers</a> <a class="es" lang="es" href="{IMG}downloads/es/seguimiento-para-ministros.pdf">En español</a> <span class="muted">4 pages · staying in touch after a session</span></li>
+<li><a href="{IMG}downloads/the-importance-of-forgiveness.pdf">The Importance of Forgiveness</a> <a class="es" lang="es" href="{IMG}downloads/es/la-importancia-del-perdon.pdf">En español</a> <span class="muted">19 pages · Scripture study for ministers and recipients</span></li>
+</ul>
+<p class="muted">Handouts to give the people you minister to are on the <a href="resources.html">Resources</a> page.</p>
+<p class="muted">More prayers, renunciations, and the CD and DVD training sets are being converted. {tbc("coming soon")}</p></div>
+<div class="card soft book"><div><h3>Founder Everett Cox&rsquo;s book</h3>
+<p><i>Doing the Supernatural Works of Jesus</i>, the ministry's training manual.</p>
+<p><a class="btn ghost" href="https://a.co/d/03yBlejH" target="_blank" rel="noopener">Get the book on Amazon</a></p></div>
+<a href="https://a.co/d/03yBlejH" target="_blank" rel="noopener"><img src="{IMG}book-cover.jpg" width="800" height="1143" alt="Cover of Doing the Supernatural Works of Jesus by Everett E Cox"></a></div>
+</div>
 
 <h2>Basic training course</h2>
 <div class="vgrid">
@@ -351,28 +368,39 @@ LEARN = f'''
 {yt("hNFjBEM5yIs","Yoga: its truth and deceptions")}
 </div>
 
-<div class="two">
-<div class="card soft"><h3>Free handouts and downloads</h3>
-<p>Free to download, print and share.</p>
-<ul class="dl">
-<li><a href="{IMG}downloads/introduction-to-deliverance.pdf">Introduction to Deliverance</a> <a class="es" lang="es" href="{IMG}downloads/es/introduccion-a-la-liberacion.pdf">En español</a> <span class="muted">2 pages · what deliverance is</span></li>
-<li><a href="{IMG}downloads/who-i-am-in-christ.pdf">Who I Am in Christ</a> <a class="es" lang="es" href="{IMG}downloads/es/quien-soy-en-cristo.pdf">En español</a> <span class="muted">1 page · say five each day</span></li>
-<li><a href="{IMG}downloads/problem-checklist.pdf">Problem Checklist</a> <a class="es" lang="es" href="{IMG}downloads/es/lista-de-problemas.pdf">En español</a> <span class="muted">2 pages · fill out before your session</span></li>
-<li><a href="{IMG}downloads/follow-up-for-recipients.pdf">You Don&rsquo;t Walk This Alone</a> <a class="es" lang="es" href="{IMG}downloads/es/no-camina-solo-en-esto.pdf">En español</a> <span class="muted">3 pages · after your session</span></li>
-<li><a href="{IMG}downloads/follow-up-for-ministers.pdf">Follow-Up for Ministers</a> <a class="es" lang="es" href="{IMG}downloads/es/seguimiento-para-ministros.pdf">En español</a> <span class="muted">4 pages · staying in touch</span></li>
-<li><a href="{IMG}downloads/door-closing-prayer.pdf">Door-Closing Prayer (at a glance)</a> <a class="es" lang="es" href="{IMG}downloads/es/oracion-para-cerrar-puertas.pdf">En español</a> <span class="muted">2 pages · minister&rsquo;s guide to lead the prayer</span></li>
-<li><a href="{IMG}downloads/the-importance-of-forgiveness.pdf">The Importance of Forgiveness</a> <a class="es" lang="es" href="{IMG}downloads/es/la-importancia-del-perdon.pdf">En español</a> <span class="muted">19 pages · Scripture study</span></li>
-</ul>
-<p class="muted">More prayers, renunciations, and the CD and DVD training sets are being converted. {tbc("coming soon")}</p></div>
-<div class="card soft book"><div><h3>Founder Everett Cox&rsquo;s book</h3>
-<p><i>Doing the Supernatural Works of Jesus</i>, the ministry's training manual.</p>
-<p><a class="btn ghost" href="https://a.co/d/03yBlejH" target="_blank" rel="noopener">Get the book on Amazon</a></p></div>
-<a href="https://a.co/d/03yBlejH" target="_blank" rel="noopener"><img src="{IMG}book-cover.jpg" width="800" height="1143" alt="Cover of Doing the Supernatural Works of Jesus by Everett E Cox"></a></div>
-</div>
-
 <h2>Join the Monday team</h2>
 <p>New team members receive ministry, complete the basic course, then observe and serve alongside experienced ministers.</p>
 {form("I'm interested in training", NAME_EMAIL + '<div><label>Have you received ministry here?</label><select><option>Yes</option><option>Not yet</option></select></div>', "Send")}
+</div></section>
+'''
+
+
+# ---------------- RESOURCES (for people receiving deliverance, David 2026-12-17) ----------------
+RESOURCES = f'''
+<section class="page-hero"><div class="wrap">
+<h1>Resources for receiving deliverance</h1>
+<p>Free handouts to help you prepare for ministry and walk in your freedom afterward. Download, print and share them.</p>
+</div></section>
+<section><div class="wrap">
+<div class="path three"><div><b>1</b> Learn and prepare</div><div><b>2</b> Receive ministry</div><div><b>3</b> Walk in your freedom</div></div>
+<div class="two">
+<div class="card soft"><h3>Before your session</h3>
+<ul class="dl">
+<li><a href="{IMG}downloads/introduction-to-deliverance.pdf">Introduction to Deliverance</a> <a class="es" lang="es" href="{IMG}downloads/es/introduccion-a-la-liberacion.pdf">En español</a> <span class="muted">2 pages · what deliverance is</span></li>
+<li><a href="{IMG}downloads/problem-checklist.pdf">Problem Checklist</a> <a class="es" lang="es" href="{IMG}downloads/es/lista-de-problemas.pdf">En español</a> <span class="muted">2 pages · fill out before your session</span></li>
+</ul>
+<p><a class="btn" href="get-help.html">Get help</a></p></div>
+<div class="card soft"><h3>After your session</h3>
+<ul class="dl">
+<li><a href="{IMG}downloads/who-i-am-in-christ.pdf">Who I Am in Christ</a> <a class="es" lang="es" href="{IMG}downloads/es/quien-soy-en-cristo.pdf">En español</a> <span class="muted">1 page · say five each day</span></li>
+<li><a href="{IMG}downloads/follow-up-for-recipients.pdf">You Don&rsquo;t Walk This Alone</a> <a class="es" lang="es" href="{IMG}downloads/es/no-camina-solo-en-esto.pdf">En español</a> <span class="muted">3 pages · after your session</span></li>
+</ul></div>
+</div>
+<div class="card soft" style="margin-top:22px"><h3>Go deeper</h3>
+<ul class="dl">
+<li><a href="{IMG}downloads/the-importance-of-forgiveness.pdf">The Importance of Forgiveness</a> <a class="es" lang="es" href="{IMG}downloads/es/la-importancia-del-perdon.pdf">En español</a> <span class="muted">19 pages · Scripture study why forgiveness opens the way to freedom</span></li>
+</ul></div>
+<p class="muted" style="margin-top:18px">Want to minister to others? See <a href="learn.html">Training resources for ministers</a>.</p>
 </div></section>
 '''
 
@@ -448,7 +476,7 @@ GIVE = f'''
 <div class="askbox">
 <h3>Ask the Lord first</h3>
 <p>Before you give, pray about it. Ask Him whether He wants you to be part of this ministry, and how. There is no pressure here, and ministry stays free whatever you decide.</p>
-<div class="psg"><div><b>Pray</b><span>For the ministers and for the people coming to be set free.</span></div><div><b>Serve</b><span><a href="learn.html">Learn to minister</a> and join the work.</span></div><div><b>Give</b><span>Online or by check, below.</span></div></div>
+<div class="psg"><div><b>Pray</b><span>For the ministers and for the people coming to be set free.</span></div><div><b>Serve</b><span><a href="learn.html">Train to minister</a> and join the work.</span></div><div><b>Give</b><span>Online or by check, below.</span></div></div>
 </div>
 </div></section>
 <section><div class="wrap">
@@ -761,7 +789,7 @@ ol.strip li b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:2px
 figcaption{font-size:.9rem;font-weight:600;color:var(--navy);margin-top:6px}
 .len{color:var(--muted);font-weight:400;margin-left:6px}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:1rem}
-.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 24px}.path.three{grid-template-columns:repeat(3,1fr)}
 .path div{background:var(--navy);color:#fff;border-radius:10px;padding:12px;font-family:var(--sans);font-weight:600;font-size:.92rem}
 .path b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);align-items:center;justify-content:center;margin-right:6px}
 .offer{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:14px}
@@ -844,7 +872,8 @@ page("get-help.html", "Get help · Deliverance Ministries", "Free, personal mini
 page("help-nearby.html", "Monday nights · Deliverance Ministries", "Free one-on-one ministry every Monday night in Oklahoma City.", NEARBY, "get-help.html")
 page("help-anywhere.html", "Help from anywhere · Deliverance Ministries", "A free step-by-step guide at home, then ministry by phone, Zoom or FaceTime.", ANYWHERE, "get-help.html")
 page("children.html", "Help for children · Deliverance Ministries", "How ministry for children works and how to request an appointment.", CHILDREN, "get-help.html")
-page("learn.html", "Learn to minister · Deliverance Ministries", "Free training videos and handouts for believers who want to minister.", LEARN, "learn.html")
+page("learn.html", "Training resources for ministers · Deliverance Ministries", "Free guides, training videos and the training manual for believers who want to minister.", LEARN, "learn.html")
+page("resources.html", "Resources for receiving deliverance · Deliverance Ministries", "Free handouts to prepare for deliverance ministry and walk in freedom afterward.", RESOURCES, "resources.html")
 page("churches.html", "For churches · Deliverance Ministries", "Invite a ministry team to teach, minister and train.", CHURCHES, "churches.html")
 page("testimonies.html", "Testimonies · Deliverance Ministries", "People share what Jesus has done.", TESTIMONIES, "testimonies.html")
 page("give.html", "Give · Deliverance Ministries", "Support free deliverance and healing ministry.", GIVE, "give.html")
